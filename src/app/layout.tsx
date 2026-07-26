@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s · PNL Cards",
   },
   description: "Create and download premium crypto PNL cards with 20 share-ready templates for EVM, Solana, tokens, and NFTs.",
-  metadataBase: new URL("https://pnl-cards.vercel.app"),
+  metadataBase: new URL("https://pnl-cards-six.vercel.app"),
   openGraph: {
     title: "PNL Cards",
     description: "Turn crypto results into cards people stop for.",
