@@ -1328,6 +1328,718 @@
   padding-top: 2cqw;
 }
 
+/* ————————————————————————————————————————————————
+   Made by Claude collection
+   Eight layouts, each borrowed from a real object:
+   a drafting plate, a boarding pass, an order book,
+   a notary seal, an aurora, a HUD, a riso print, a contour map.
+   ———————————————————————————————————————————————— */
+
+/* Shared structure — boarding pass */
+.pnl-card__pass {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 26cqw;
+  align-items: center;
+  gap: 3.4cqw;
+  padding: 2.4cqw 0 2cqw;
+}
+
+.pnl-card__pass-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.pnl-card__pass-route {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  margin-top: 1.6cqw;
+}
+
+.pnl-card__pass-point--end {
+  text-align: right;
+}
+
+.pnl-card__pass-code {
+  display: block;
+  color: var(--pnl-accent);
+  font: 860 3.4cqw/1 "Geist Mono", monospace;
+  letter-spacing: -.06em;
+}
+
+.pnl-card__pass-sub {
+  display: block;
+  margin-top: .5cqw;
+  font: 640 1.2cqw/1 "Geist Mono", monospace;
+  letter-spacing: .1em;
+  opacity: .55;
+}
+
+.pnl-card__pass-line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, currentColor 0 1.1cqw, transparent 1.1cqw 2.2cqw);
+  opacity: .4;
+}
+
+.pnl-card__pass-line::after {
+  content: "";
+  position: absolute;
+  right: -.2cqw;
+  top: 50%;
+  width: 0;
+  height: 0;
+  translate: 0 -50%;
+  border-block: .55cqw solid transparent;
+  border-left: .95cqw solid var(--pnl-accent);
+}
+
+.pnl-card__pass-stub {
+  position: relative;
+  display: grid;
+  gap: 1.5cqw;
+  align-content: center;
+  border-left: .18cqw dashed color-mix(in srgb, var(--pnl-accent) 45%, transparent);
+  padding-left: 2.6cqw;
+}
+
+.pnl-card__pass-stub::before,
+.pnl-card__pass-stub::after {
+  content: "";
+  position: absolute;
+  left: -1.1cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  border-radius: 999px;
+  background: #07090b;
+}
+
+.pnl-card__pass-stub::before { top: -4.4cqw; }
+.pnl-card__pass-stub::after { bottom: -4.4cqw; }
+
+.pnl-card__pass-barcode {
+  display: block;
+  height: 3.4cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 .22cqw,
+    transparent .22cqw .5cqw,
+    currentColor .5cqw .85cqw,
+    transparent .85cqw 1.2cqw
+  );
+  opacity: .5;
+}
+
+/* Shared structure — notary seal */
+.pnl-card__seal-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.6cqw 0;
+}
+
+.pnl-card__seal-mark {
+  position: absolute;
+  right: 2cqw;
+  top: 50%;
+  display: grid;
+  width: 17cqw;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  rotate: -9deg;
+  place-items: center;
+  border: .3cqw double var(--pnl-accent);
+  border-radius: 999px;
+  background:
+    repeating-conic-gradient(from 0deg, transparent 0 3deg, color-mix(in srgb, var(--pnl-accent) 22%, transparent) 3deg 6deg);
+  color: var(--pnl-accent);
+  opacity: .8;
+}
+
+.pnl-card__seal-mark-inner {
+  display: grid;
+  width: 74%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: .12cqw solid currentColor;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pnl-accent) 8%, #efe7d6);
+  font: 860 2.2cqw/1 "Geist Mono", monospace;
+  letter-spacing: .1em;
+}
+
+/* Shared structure — depth ladder */
+.pnl-card__ladder {
+  position: absolute;
+  right: 5cqw;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  width: 24cqw;
+  translate: 0 -50%;
+  gap: .55cqw;
+  justify-items: end;
+}
+
+.pnl-card__ladder-row {
+  height: 1.05cqw;
+  border-radius: .1cqw;
+}
+
+.pnl-card__ladder-row--ask {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pnl-accent) 55%, transparent));
+}
+
+.pnl-card__ladder-row--bid {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22));
+}
+
+.pnl-card__ladder-mid {
+  justify-self: stretch;
+  border-block: 1px solid color-mix(in srgb, var(--pnl-accent) 50%, transparent);
+  padding-block: .5cqw;
+  color: var(--pnl-accent);
+  font: 740 1.05cqw/1 "Geist Mono", monospace;
+  letter-spacing: .22em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* Shared structure — blueprint dimensioning */
+.pnl-card__ticks {
+  position: absolute;
+  inset: 2.4cqw;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pnl-card__ticks span {
+  position: absolute;
+  width: 3cqw;
+  height: 3cqw;
+  border: .14cqw solid var(--pnl-accent);
+  opacity: .5;
+}
+
+.pnl-card__ticks span:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.pnl-card__ticks span:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.pnl-card__ticks span:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.pnl-card__ticks span:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+
+.pnl-card__dimension {
+  position: absolute;
+  left: 5cqw;
+  bottom: 15cqw;
+  z-index: 3;
+  width: 34cqw;
+  height: 2.4cqw;
+  border: .12cqw solid var(--pnl-accent);
+  border-top: 0;
+  opacity: .55;
+  pointer-events: none;
+}
+
+.pnl-card__dimension-label {
+  position: absolute;
+  left: 50%;
+  bottom: -.7cqw;
+  translate: -50% 0;
+  background: #0a1626;
+  padding-inline: .8cqw;
+  color: var(--pnl-accent);
+  font: 700 1cqw/1 "Geist Mono", monospace;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* Shared structure — telemetry HUD */
+.pnl-card__brackets {
+  position: absolute;
+  inset: 3cqw;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pnl-card__brackets span {
+  position: absolute;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border: .3cqw solid var(--pnl-accent);
+  opacity: .68;
+}
+
+.pnl-card__brackets span:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.pnl-card__brackets span:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.pnl-card__brackets span:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.pnl-card__brackets span:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+
+.pnl-card__reticle {
+  position: absolute;
+  right: 9cqw;
+  top: 26%;
+  z-index: 3;
+  display: grid;
+  width: 14cqw;
+  aspect-ratio: 1;
+  place-items: center;
+  pointer-events: none;
+}
+
+.pnl-card__reticle-ring,
+.pnl-card__reticle-cross {
+  position: absolute;
+  inset: 0;
+}
+
+.pnl-card__reticle-ring {
+  border: .16cqw solid var(--pnl-accent);
+  border-radius: 999px;
+  opacity: .5;
+  mask-image: conic-gradient(from 20deg, black 0 22%, transparent 22% 28%, black 28% 72%, transparent 72% 78%, black 78%);
+}
+
+.pnl-card__reticle-cross {
+  background:
+    linear-gradient(var(--pnl-accent), var(--pnl-accent)) center / .12cqw 42% no-repeat,
+    linear-gradient(var(--pnl-accent), var(--pnl-accent)) center / 42% .12cqw no-repeat;
+  opacity: .6;
+}
+
+.pnl-card__reticle-tag {
+  position: absolute;
+  top: calc(100% + .9cqw);
+  color: var(--pnl-accent);
+  font: 720 1cqw/1 "Geist Mono", monospace;
+  letter-spacing: .2em;
+  opacity: .72;
+  white-space: nowrap;
+}
+
+/* 21 · Blueprint Draft */
+.layout-blueprint {
+  border-radius: .5cqw;
+  font-family: var(--font-outlier);
+}
+
+.layout-blueprint .pnl-card__inner { padding: 6cqw; }
+
+.layout-blueprint .pnl-card__amount {
+  font-size: 8.6cqw;
+  letter-spacing: -.07em;
+  text-shadow: none;
+}
+
+.layout-blueprint .pnl-card__side-panel {
+  border-radius: 0;
+  border-style: dashed;
+  background: rgba(127, 212, 255, .05);
+  backdrop-filter: none;
+}
+
+.layout-blueprint .pnl-card__roi-chip {
+  border-radius: 0;
+  backdrop-filter: none;
+}
+
+.template-claude-blueprint {
+  color: #dceefc;
+  background:
+    linear-gradient(rgba(127, 212, 255, .07) 1px, transparent 1px) 0 0 / 100% 4cqw,
+    linear-gradient(90deg, rgba(127, 212, 255, .07) 1px, transparent 1px) 0 0 / 4cqw 100%,
+    linear-gradient(150deg, #0a1626, #071120 60%, #050c16);
+}
+
+.template-claude-blueprint::before {
+  background: radial-gradient(circle at 78% 24%, rgba(127, 212, 255, .12), transparent 34%);
+}
+
+.template-claude-blueprint .pnl-card__grid-layer,
+.template-claude-blueprint .pnl-card__tape { display: none; }
+
+/* 22 · Position Pass */
+.layout-pass {
+  border-radius: 1.6cqw;
+}
+
+.layout-pass .pnl-card__amount {
+  font-size: 7.6cqw;
+  text-shadow: 0 0 40px var(--pnl-accent-soft);
+}
+
+.layout-pass .pnl-card__chart { display: none; }
+
+.template-claude-pass {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12cqw, rgba(255, 255, 255, .03) 12cqw 12.1cqw),
+    linear-gradient(115deg, #12171c, #0b0f13 62%, #14181d);
+}
+
+.template-claude-pass::before {
+  background: radial-gradient(circle at 88% 12%, rgba(255, 209, 102, .16), transparent 30%);
+}
+
+.template-claude-pass .pnl-card__tape { display: none; }
+
+/* 23 · Depth Ladder */
+.layout-orderbook .pnl-card__main-layout {
+  grid-template-columns: minmax(0, 1fr) 28cqw;
+}
+
+/* The ladder is absolutely positioned over this column, so the panel
+   only needs to reserve the space it occupies. */
+.layout-orderbook .pnl-card__side-panel {
+  visibility: hidden;
+}
+
+.layout-orderbook .pnl-card__amount {
+  font-family: "Geist Mono", monospace;
+  font-size: 8.2cqw;
+  letter-spacing: -.08em;
+}
+
+.template-claude-orderbook {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2.4cqw, rgba(74, 222, 154, .045) 2.4cqw 2.5cqw),
+    linear-gradient(160deg, #080b0e, #060a0d);
+}
+
+.template-claude-orderbook .pnl-card__chart {
+  right: auto;
+  left: 5cqw;
+  top: auto;
+  bottom: 16cqw;
+  width: 38%;
+  opacity: .3;
+}
+
+/* 24 · Notarized */
+.layout-seal {
+  border-radius: .8cqw;
+  font-family: var(--font-outlier);
+}
+
+.layout-seal .pnl-card__inner { padding: 5.5cqw; }
+
+.layout-seal .pnl-card__amount {
+  font-size: 8.8cqw;
+  letter-spacing: -.06em;
+  text-shadow: none;
+}
+
+.layout-seal .pnl-card__amount-wrap::before { display: none; }
+
+.layout-seal .pnl-card__roi-chip {
+  border-radius: 0;
+  background: rgba(255, 255, 255, .5);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.template-claude-seal {
+  color: #241c1a;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5cqw, rgba(140, 47, 57, .04) 5cqw 5.1cqw),
+    radial-gradient(ellipse at 22% 18%, rgba(140, 47, 57, .07), transparent 42%),
+    #efe7d6;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, .3), inset 0 0 0 .55cqw rgba(140, 47, 57, .3), inset 0 0 0 .75cqw #efe7d6;
+}
+
+.template-claude-seal::before {
+  background: none;
+}
+
+.template-claude-seal::after {
+  mix-blend-mode: multiply;
+  opacity: .07;
+}
+
+.template-claude-seal .pnl-card__grid-layer,
+.template-claude-seal .pnl-card__orb,
+.template-claude-seal .pnl-card__tape,
+.template-claude-seal .pnl-card__chart,
+.template-claude-seal .pnl-card__template-code { display: none; }
+
+.template-claude-seal .pnl-card__screenshot-shade { background: rgba(239, 231, 214, .82); }
+
+.template-claude-seal .pnl-card__badge {
+  border-color: rgba(36, 28, 26, .2);
+  background: rgba(255, 255, 255, .5);
+}
+
+.template-claude-seal .pnl-card__logo-mark { color: #8c2f39; }
+
+/* 25 · Aurora Glass */
+.layout-aurora .pnl-card__main-layout {
+  display: flex;
+  justify-content: center;
+}
+
+.layout-aurora .pnl-card__side-panel { display: none; }
+
+.layout-aurora .pnl-card__primary {
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 3cqw;
+  background: rgba(255, 255, 255, .07);
+  padding: 3.6cqw 4.4cqw;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .22), 0 20px 60px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(22px);
+}
+
+.layout-aurora .pnl-card__caption { max-width: 44cqw; }
+
+.template-claude-aurora {
+  background:
+    radial-gradient(ellipse 60% 44% at 18% 12%, rgba(165, 180, 255, .38), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 82% 78%, rgba(126, 231, 214, .3), transparent 60%),
+    radial-gradient(ellipse 44% 34% at 62% 8%, rgba(255, 154, 210, .22), transparent 58%),
+    linear-gradient(165deg, #0d1122, #090b16);
+}
+
+.template-claude-aurora .pnl-card__grid-layer,
+.template-claude-aurora .pnl-card__tape { display: none; }
+
+.template-claude-aurora .pnl-card__chart { opacity: .22; }
+
+/* 26 · Mission Telemetry */
+.layout-telemetry {
+  border-radius: .4cqw;
+  font-family: var(--font-outlier);
+}
+
+.layout-telemetry .pnl-card__inner { padding: 6.5cqw; }
+
+.layout-telemetry .pnl-card__amount {
+  font-size: 8.4cqw;
+  letter-spacing: -.07em;
+}
+
+.layout-telemetry .pnl-card__side-panel {
+  border-radius: 0;
+  border-color: color-mix(in srgb, var(--pnl-accent) 38%, transparent);
+  background: rgba(255, 180, 84, .06);
+  backdrop-filter: none;
+}
+
+.layout-telemetry .pnl-card__roi-chip {
+  border-radius: 0;
+  backdrop-filter: none;
+}
+
+.template-claude-telemetry {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 .55cqw, rgba(255, 180, 84, .05) .55cqw .8cqw),
+    radial-gradient(ellipse at 50% 50%, #14100a, #070604 78%);
+}
+
+.template-claude-telemetry::before {
+  background: radial-gradient(circle at 72% 28%, rgba(255, 180, 84, .14), transparent 32%);
+}
+
+.template-claude-telemetry .pnl-card__grid-layer { opacity: .18; }
+
+/* 27 · Riso Press */
+.layout-riso {
+  border-radius: .3cqw;
+}
+
+.layout-riso .pnl-card__inner { padding: 5cqw; }
+
+.layout-riso .pnl-card__amount {
+  font-size: 11cqw;
+  letter-spacing: -.085em;
+  text-shadow: .35cqw .35cqw 0 color-mix(in srgb, var(--pnl-accent) 34%, transparent);
+}
+
+.layout-riso .pnl-card__asset {
+  font-size: 3.2cqw;
+  text-transform: uppercase;
+}
+
+.layout-riso .pnl-card__roi-chip {
+  border-radius: 0;
+  border-width: .18cqw;
+  background: transparent;
+  box-shadow: .3cqw .3cqw 0 color-mix(in srgb, var(--pnl-accent) 30%, transparent);
+  backdrop-filter: none;
+}
+
+.template-claude-riso {
+  color: #241f1a;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 90, 60, .16) .5px, transparent 1.4px) 0 0 / 1.1cqw 1.1cqw,
+    radial-gradient(ellipse at 78% 82%, rgba(47, 75, 216, .16), transparent 46%),
+    #f2ede3;
+  box-shadow: 0 22px 66px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(36, 31, 26, .12);
+}
+
+.template-claude-riso::before {
+  background: linear-gradient(105deg, rgba(255, 90, 60, .14), transparent 42%);
+}
+
+.template-claude-riso::after {
+  mix-blend-mode: multiply;
+  opacity: .1;
+}
+
+.template-claude-riso .pnl-card__grid-layer,
+.template-claude-riso .pnl-card__orb,
+.template-claude-riso .pnl-card__chart { display: none; }
+
+.template-claude-riso .pnl-card__tape { opacity: .2; }
+
+.template-claude-riso .pnl-card__screenshot-shade { background: rgba(242, 237, 227, .8); }
+
+.template-claude-riso .pnl-card__badge {
+  border-color: rgba(36, 31, 26, .2);
+  background: rgba(255, 255, 255, .45);
+}
+
+.template-claude-riso .pnl-card__template-code { opacity: .07; }
+
+/* 28 · Contour Gain */
+.layout-contour .pnl-card__main-layout {
+  display: flex;
+  justify-content: center;
+}
+
+.layout-contour .pnl-card__side-panel { display: none; }
+
+.layout-contour .pnl-card__caption { max-width: 46cqw; }
+
+.layout-contour .pnl-card__amount {
+  font-size: 10cqw;
+  letter-spacing: -.09em;
+}
+
+.template-claude-contour {
+  background:
+    repeating-radial-gradient(
+      ellipse 42% 58% at 50% 118%,
+      transparent 0 3.4cqw,
+      color-mix(in srgb, var(--pnl-accent) 22%, transparent) 3.4cqw 3.55cqw
+    ),
+    linear-gradient(180deg, #04100d, #071613 62%, #030b09);
+}
+
+.template-claude-contour::before {
+  background: radial-gradient(ellipse at 50% 108%, var(--pnl-accent-soft), transparent 40%);
+}
+
+.template-claude-contour .pnl-card__grid-layer,
+.template-claude-contour .pnl-card__tape { display: none; }
+
+.template-claude-contour .pnl-card__chart {
+  inset: auto 14% 11%;
+  width: 72%;
+  opacity: .2;
+}
+
+/* Collection swatches */
+.swatch-claude-blueprint {
+  border-radius: .15rem;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(127, 212, 255, .16) 5px 6px),
+    #0a1626;
+}
+
+.swatch-claude-pass {
+  background: linear-gradient(90deg, #14181d 0 68%, rgba(255, 209, 102, .35) 68% 69%, #14181d 69%);
+}
+
+.swatch-claude-orderbook {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(74, 222, 154, .28) 4px 6px),
+    #080b0e;
+}
+
+.swatch-claude-seal {
+  background: radial-gradient(circle at 74% 50%, rgba(140, 47, 57, .55) 0 22%, transparent 23%), #efe7d6;
+}
+
+.swatch-claude-aurora {
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(165, 180, 255, .6), transparent 55%),
+    radial-gradient(ellipse at 82% 80%, rgba(126, 231, 214, .5), transparent 55%),
+    #0d1122;
+}
+
+.swatch-claude-telemetry {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(255, 180, 84, .16) 2px 3px),
+    radial-gradient(circle at 50% 50%, #1a1409, #080604 76%);
+}
+
+.swatch-claude-riso {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 90, 60, .5) .6px, transparent 1.6px) 0 0 / 5px 5px,
+    radial-gradient(ellipse at 78% 82%, rgba(47, 75, 216, .4), transparent 52%),
+    #f2ede3;
+}
+
+.swatch-claude-contour {
+  background:
+    repeating-radial-gradient(ellipse 46% 62% at 50% 120%, transparent 0 5px, rgba(142, 230, 176, .4) 5px 6px),
+    #04100d;
+}
+
+.swatch-claude-seal .template-swatch__amount,
+.swatch-claude-riso .template-swatch__amount {
+  background: #241f1a;
+  box-shadow: none;
+}
+
+.swatch-claude-seal .template-swatch__roi,
+.swatch-claude-riso .template-swatch__roi {
+  background: rgba(36, 31, 26, .3);
+}
+
+/* Square-aspect corrections for the new layouts */
+.pnl-aspect-square.layout-pass .pnl-card__pass {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.4cqw;
+}
+
+.pnl-aspect-square.layout-pass .pnl-card__pass-stub {
+  border-left: 0;
+  border-top: .18cqw dashed color-mix(in srgb, var(--pnl-accent) 45%, transparent);
+  padding-left: 0;
+  padding-top: 2.4cqw;
+}
+
+.pnl-aspect-square.layout-pass .pnl-card__pass-stub::before,
+.pnl-aspect-square.layout-pass .pnl-card__pass-stub::after { display: none; }
+
+.pnl-aspect-square.layout-seal .pnl-card__seal-mark {
+  right: 1cqw;
+  top: auto;
+  bottom: 2cqw;
+  width: 20cqw;
+  translate: none;
+}
+
+.pnl-aspect-square.layout-riso .pnl-card__inner > .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2cqw;
+  padding-block: 2cqw;
+}
+
+.pnl-aspect-square.layout-riso .pnl-card__inner > .grid > div:last-child {
+  border-left: 0;
+  border-top: 1px solid currentColor;
+  padding-left: 0;
+  padding-top: 2cqw;
+}
+
+.pnl-aspect-square .pnl-card__ladder {
+  top: 34%;
+  width: 20cqw;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

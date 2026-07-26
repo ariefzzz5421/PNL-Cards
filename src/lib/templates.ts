@@ -1,7 +1,7 @@
 import type { CardData, TemplateId } from "@/lib/types";
 
 export type TemplateCategory = "Profit" | "Loss" | "Chain" | "NFT" | "Wild" | "Minimal";
-export type TemplateCollection = "Made by ChatGPT";
+export type TemplateCollection = "Made by ChatGPT" | "Made by Claude";
 export type TemplateLayout =
   | "terminal"
   | "slash"
@@ -22,7 +22,15 @@ export type TemplateLayout =
   | "alert"
   | "pixel"
   | "sunset"
-  | "minimal";
+  | "minimal"
+  | "blueprint"
+  | "pass"
+  | "orderbook"
+  | "seal"
+  | "aurora"
+  | "telemetry"
+  | "riso"
+  | "contour";
 
 export interface CardTemplate {
   id: TemplateId;
@@ -39,7 +47,7 @@ export interface CardTemplate {
   sample: Partial<CardData>;
 }
 
-const TEMPLATE_DEFINITIONS: Omit<CardTemplate, "collection">[] = [
+const CHATGPT_DEFINITIONS: Omit<CardTemplate, "collection">[] = [
   {
     id: "cyber-profit",
     name: "Cyber Profit",
@@ -302,10 +310,134 @@ const TEMPLATE_DEFINITIONS: Omit<CardTemplate, "collection">[] = [
   },
 ];
 
-export const CARD_TEMPLATES: CardTemplate[] = TEMPLATE_DEFINITIONS.map((template) => ({
-  ...template,
-  collection: "Made by ChatGPT",
-}));
+const CLAUDE_DEFINITIONS: Omit<CardTemplate, "collection">[] = [
+  {
+    id: "claude-blueprint",
+    name: "Blueprint Draft",
+    eyebrow: "Drafting table",
+    description: "The trade drawn as a technical plate — dimension rules, registration ticks, and a measured profit span.",
+    accent: "#7fd4ff",
+    soft: "rgba(127, 212, 255, .22)",
+    lossAccent: "#ff8f6b",
+    lossSoft: "rgba(255, 143, 107, .22)",
+    category: "Minimal",
+    layout: "blueprint",
+    sample: { assetName: "Chainlink", symbol: "LINK", entryValue: "5200", exitValue: "8940", fees: "58", chain: "Ethereum", tokenStandard: "ERC-20", note: "Drawn to scale. Nothing improvised." },
+  },
+  {
+    id: "claude-pass",
+    name: "Position Pass",
+    eyebrow: "Entry to exit",
+    description: "A boarding pass for the position — origin, destination, and a tear-off stub carrying the return.",
+    accent: "#ffd166",
+    soft: "rgba(255, 209, 102, .24)",
+    lossAccent: "#ff7b7b",
+    lossSoft: "rgba(255, 123, 123, .24)",
+    category: "Profit",
+    layout: "pass",
+    sample: { assetName: "Uniswap", symbol: "UNI", entryValue: "4100", exitValue: "7350", fees: "44", chain: "Ethereum", tokenStandard: "ERC-20", note: "Boarded early, landed on plan." },
+  },
+  {
+    id: "claude-orderbook",
+    name: "Depth Ladder",
+    eyebrow: "Market structure",
+    description: "Bid and ask rails frame the result, reading the position the way the book saw it.",
+    accent: "#4ade9a",
+    soft: "rgba(74, 222, 154, .24)",
+    lossAccent: "#ff6b81",
+    lossSoft: "rgba(255, 107, 129, .24)",
+    category: "Profit",
+    layout: "orderbook",
+    sample: { assetName: "dYdX", symbol: "DYDX", entryValue: "6800", exitValue: "11240", fees: "82", chain: "Ethereum", tokenStandard: "ERC-20", note: "The book filled where the plan said it would." },
+  },
+  {
+    id: "claude-seal",
+    name: "Notarized",
+    eyebrow: "Certified record",
+    description: "A parchment certificate with a guilloché seal, for the trade you want on the record.",
+    accent: "#8c2f39",
+    soft: "rgba(140, 47, 57, .16)",
+    lossAccent: "#5c4b8a",
+    lossSoft: "rgba(92, 75, 138, .16)",
+    category: "Minimal",
+    layout: "seal",
+    sample: { assetName: "Bitcoin", symbol: "BTC", entryValue: "18400", exitValue: "26900", fees: "120", chain: "Ethereum", tokenStandard: "B20", note: "Entered on thesis. Closed on evidence." },
+  },
+  {
+    id: "claude-aurora",
+    name: "Aurora Glass",
+    eyebrow: "Frosted field",
+    description: "A frosted panel floating over an aurora field — quiet, premium, and easy to read at thumbnail size.",
+    accent: "#a5b4ff",
+    soft: "rgba(165, 180, 255, .26)",
+    lossAccent: "#ff8fb0",
+    lossSoft: "rgba(255, 143, 176, .24)",
+    category: "Minimal",
+    layout: "aurora",
+    sample: { assetName: "Solana", symbol: "SOL", entryValue: "7600", exitValue: "12480", fees: "36", chain: "Solana", tokenStandard: "SPL", note: "Held through the noise. Closed in the calm." },
+  },
+  {
+    id: "claude-telemetry",
+    name: "Mission Telemetry",
+    eyebrow: "Phosphor HUD",
+    description: "Corner brackets, a tracking reticle, and amber readouts — the position under instrument watch.",
+    accent: "#ffb454",
+    soft: "rgba(255, 180, 84, .24)",
+    lossAccent: "#ff5f56",
+    lossSoft: "rgba(255, 95, 86, .26)",
+    category: "Loss",
+    layout: "telemetry",
+    sample: { assetName: "Arbitrum", symbol: "ARB", entryValue: "9200", exitValue: "6350", fees: "94", chain: "Arbitrum", tokenStandard: "ERC-20", note: "Telemetry flagged it. Exit executed." },
+  },
+  {
+    id: "claude-riso",
+    name: "Riso Press",
+    eyebrow: "Two-ink print",
+    description: "Misregistered risograph inks and halftone grain give the number a printed, physical weight.",
+    accent: "#ff5a3c",
+    soft: "rgba(255, 90, 60, .2)",
+    lossAccent: "#2f4bd8",
+    lossSoft: "rgba(47, 75, 216, .2)",
+    category: "Wild",
+    layout: "riso",
+    sample: { assetName: "Morpho", symbol: "MORPHO", entryValue: "2300", exitValue: "5910", fees: "26", chain: "Base", tokenStandard: "ERC-20", note: "Printed the run before the crowd queued." },
+  },
+  {
+    id: "claude-contour",
+    name: "Contour Gain",
+    eyebrow: "Elevation map",
+    description: "Topographic rings turn the position into terrain, with the close marked at the summit.",
+    accent: "#8ee6b0",
+    soft: "rgba(142, 230, 176, .24)",
+    lossAccent: "#e8a06b",
+    lossSoft: "rgba(232, 160, 107, .24)",
+    category: "Chain",
+    layout: "contour",
+    sample: { assetName: "Aerodrome", symbol: "AERO", entryValue: "3400", exitValue: "7180", fees: "39", chain: "Base", tokenStandard: "ERC-20", note: "Climbed the range one level at a time." },
+  },
+];
+
+export const CARD_TEMPLATES: CardTemplate[] = [
+  ...CHATGPT_DEFINITIONS.map((template): CardTemplate => ({ ...template, collection: "Made by ChatGPT" })),
+  ...CLAUDE_DEFINITIONS.map((template): CardTemplate => ({ ...template, collection: "Made by Claude" })),
+];
+
+export const TEMPLATE_COLLECTIONS = ["Made by Claude", "Made by ChatGPT"] as const satisfies readonly TemplateCollection[];
+
+export const COLLECTION_META: Record<TemplateCollection, { tagline: string; blurb: string }> = {
+  "Made by Claude": {
+    tagline: "Eight new visual systems",
+    blurb: "Drafting plates, boarding passes, order books, and topography — each layout borrows a real object and reworks it around the number.",
+  },
+  "Made by ChatGPT": {
+    tagline: "Twenty original designs",
+    blurb: "The founding collection: institutional receipts, chain-native neon, meme posters, and pared-back type.",
+  },
+};
+
+export function templatesByCollection(collection: TemplateCollection) {
+  return CARD_TEMPLATES.filter((template) => template.collection === collection);
+}
 
 export function getTemplate(id: TemplateId) {
   return CARD_TEMPLATES.find((template) => template.id === id) ?? CARD_TEMPLATES[0];

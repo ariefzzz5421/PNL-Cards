@@ -98,6 +98,58 @@ function SignalBars({ isProfit }: { isProfit: boolean }) {
   );
 }
 
+function DepthLadder({ isProfit }: { isProfit: boolean }) {
+  const rows = [0.94, 0.72, 0.55, 0.38, 0.26, 0.17, 0.1];
+
+  return (
+    <div className="pnl-card__ladder" aria-hidden="true">
+      {rows.map((depth, index) => (
+        <span key={`ask-${index}`} className="pnl-card__ladder-row pnl-card__ladder-row--ask" style={{ width: `${depth * 100}%` }} />
+      ))}
+      <span className="pnl-card__ladder-mid">{isProfit ? "filled" : "stopped"}</span>
+      {[...rows].reverse().map((depth, index) => (
+        <span key={`bid-${index}`} className="pnl-card__ladder-row pnl-card__ladder-row--bid" style={{ width: `${depth * 100}%` }} />
+      ))}
+    </div>
+  );
+}
+
+function LayoutDecor({ layout, isProfit }: { layout: string; isProfit: boolean }) {
+  if (layout === "blueprint") {
+    return (
+      <>
+        <div className="pnl-card__ticks" aria-hidden="true">
+          <span /><span /><span /><span />
+        </div>
+        <div className="pnl-card__dimension" aria-hidden="true">
+          <span className="pnl-card__dimension-label">realized span</span>
+        </div>
+      </>
+    );
+  }
+
+  if (layout === "telemetry") {
+    return (
+      <>
+        <div className="pnl-card__brackets" aria-hidden="true">
+          <span /><span /><span /><span />
+        </div>
+        <div className="pnl-card__reticle" aria-hidden="true">
+          <span className="pnl-card__reticle-ring" />
+          <span className="pnl-card__reticle-cross" />
+          <span className="pnl-card__reticle-tag">{isProfit ? "TRK · LOCK" : "TRK · LOSS"}</span>
+        </div>
+      </>
+    );
+  }
+
+  if (layout === "orderbook") {
+    return <DepthLadder isProfit={isProfit} />;
+  }
+
+  return null;
+}
+
 function MetricRow({ data }: { data: CardData }) {
   const calculation = calculatePnl(data);
 
@@ -119,11 +171,15 @@ export const CardPreview = forwardRef<HTMLDivElement, CardPreviewProps>(function
   const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", year: "numeric" }).format(new Date());
   const template = getTemplate(data.template);
   const isNft = template.layout === "collectible";
-  const isClean = template.layout === "report" || template.layout === "receipt" || template.layout === "minimal";
+  const isPass = template.layout === "pass";
+  const isSeal = template.layout === "seal";
+  const isClean =
+    template.layout === "report" || template.layout === "receipt" || template.layout === "minimal" || template.layout === "riso";
   const isMeme = template.layout === "poster" || template.layout === "pixel";
   const isSolana = template.layout === "neon";
   const isBlood = template.layout === "slash" || template.layout === "alert";
-  const isCentered = template.layout === "metal" || template.layout === "sunset";
+  const isCentered =
+    template.layout === "metal" || template.layout === "sunset" || template.layout === "aurora" || template.layout === "contour";
   const amount = formatMoney(calculation.pnl, data.currency, true);
   const accent = calculation.isProfit
     ? { accent: template.accent, soft: template.soft }
@@ -163,12 +219,53 @@ export const CardPreview = forwardRef<HTMLDivElement, CardPreviewProps>(function
       {isBlood ? <div className="pnl-card__slash" aria-hidden="true" /> : null}
       {isSolana || template.layout === "orbit" ? <div className="pnl-card__neon-rail" aria-hidden="true" /> : null}
       {isMeme ? <div className="pnl-card__sticker">{calculation.isProfit ? "send it" : "rekt?"}</div> : null}
+      <LayoutDecor layout={template.layout} isProfit={calculation.isProfit} />
       <div className="pnl-card__template-code" aria-hidden="true">{String(TEMPLATE_IDS.indexOf(data.template) + 1).padStart(2, "0")}</div>
 
       <div className="pnl-card__inner">
         <PreviewHeader data={data} isProfit={calculation.isProfit} templateName={template.name} />
 
-        {isNft ? (
+        {isPass ? (
+          <div className="pnl-card__pass">
+            <div className="pnl-card__pass-main">
+              <div className="pnl-card__kicker">{template.eyebrow} · {date}</div>
+              <div className="pnl-card__pass-route">
+                <div className="pnl-card__pass-point">
+                  <span className="pnl-card__pass-code">ENT</span>
+                  <span className="pnl-card__pass-sub">{formatMoney(calculation.entry, data.currency, true)}</span>
+                </div>
+                <span className="pnl-card__pass-line" aria-hidden="true" />
+                <div className="pnl-card__pass-point pnl-card__pass-point--end">
+                  <span className="pnl-card__pass-code">EXT</span>
+                  <span className="pnl-card__pass-sub">{formatMoney(calculation.exit, data.currency, true)}</span>
+                </div>
+              </div>
+              <div className="pnl-card__asset mt-[1.4cqw]">{data.assetName} <span className="font-mono text-[1.5cqw] opacity-45">{data.symbol}</span></div>
+              <AmountBlock amount={amount} />
+              <p className="pnl-card__caption mt-[2cqw]">{data.note || "Position boarded and closed."}</p>
+            </div>
+            <div className="pnl-card__pass-stub">
+              <span className="pnl-card__side-label">net return</span>
+              <RoiChip roi={calculation.roi} isProfit={calculation.isProfit} />
+              <div>
+                <span className="pnl-card__side-label">holder</span>
+                <span className="block font-mono text-[1.35cqw]">{shortenAddress(data.walletAddress)}</span>
+              </div>
+              <span className="pnl-card__pass-barcode" aria-hidden="true" />
+            </div>
+          </div>
+        ) : isSeal ? (
+          <div className="pnl-card__seal-body">
+            <div className="pnl-card__kicker">Certified record of a realized position</div>
+            <div className="pnl-card__asset mt-[1.6cqw]">{data.assetName} <span className="font-mono text-[1.6cqw] opacity-50">/{data.symbol}</span></div>
+            <AmountBlock amount={amount} />
+            <RoiChip roi={calculation.roi} isProfit={calculation.isProfit} className="mt-[1.6cqw]" />
+            <p className="pnl-card__caption mt-[2.4cqw] max-w-[52cqw]">{data.note || "Entered on thesis. Closed on evidence."}</p>
+            <div className="pnl-card__seal-mark" aria-hidden="true">
+              <span className="pnl-card__seal-mark-inner">{calculation.isProfit ? "GAIN" : "LOSS"}</span>
+            </div>
+          </div>
+        ) : isNft ? (
           <div className="grid flex-1 grid-cols-[.78fr_1.22fr] items-center gap-[4cqw] py-[2.6cqw]">
             <div
               className="pnl-card__nft-frame"

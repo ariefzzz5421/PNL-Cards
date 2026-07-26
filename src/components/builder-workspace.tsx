@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { CardBuilderForm } from "@/components/card-builder-form";
 import { CardPreview } from "@/components/card-preview";
-import { ExportButtons } from "@/components/export-buttons";
+import { ExportPanel } from "@/components/export-panel";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { calculatePnl, validateAddress } from "@/lib/pnl";
@@ -97,9 +97,23 @@ export function BuilderWorkspace({ initialTemplate }: { initialTemplate?: Templa
           </div>
           <div className="mx-auto w-full max-w-4xl"><CardPreview ref={cardRef} data={data} /></div>
         </div>
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/8 bg-card/45 p-4 sm:flex-row sm:items-center">
-          <div><p className="text-sm font-medium">Ready to share?</p><p className="mt-1 text-xs text-muted-foreground">PNG exports at 2× pixel density.</p></div>
-          <ExportButtons targetRef={cardRef} filename={`${data.symbol.toLowerCase() || "crypto"}-pnl-card`} onReset={reset} disabled={!canExport} />
+        <div className="space-y-4 rounded-2xl border border-white/8 bg-card/45 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium">Ready to share?</p>
+              <p className="mt-1 text-xs text-muted-foreground">Pick a format and resolution — the export matches the preview exactly.</p>
+            </div>
+            <span className="rounded-full border border-white/9 bg-white/[.035] px-2.5 py-1 font-mono text-[10px] text-muted-foreground">
+              {activeTemplate.collection}
+            </span>
+          </div>
+          <ExportPanel
+            targetRef={cardRef}
+            filename={`${data.symbol.toLowerCase() || "crypto"}-pnl-card`}
+            aspect={data.aspect}
+            onReset={reset}
+            disabled={!canExport}
+          />
         </div>
       </div>
     </div>

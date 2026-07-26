@@ -2,30 +2,49 @@
 
 import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
-import { Bot, Check } from "lucide-react";
-import { CARD_TEMPLATES, type TemplateCategory } from "@/lib/templates";
+import { Check } from "lucide-react";
+import { CARD_TEMPLATES, TEMPLATE_COLLECTIONS, type TemplateCategory, type TemplateCollection } from "@/lib/templates";
 import type { TemplateId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const FILTERS = ["All", "Profit", "Loss", "Chain", "NFT", "Wild", "Minimal"] as const;
 type TemplateFilter = (typeof FILTERS)[number];
+type CollectionFilter = "All" | TemplateCollection;
+
+const COLLECTION_FILTERS: CollectionFilter[] = ["All", ...TEMPLATE_COLLECTIONS];
 
 export function TemplateSelector({ value, onChange }: { value: TemplateId; onChange: (value: TemplateId) => void }) {
   const [filter, setFilter] = useState<TemplateFilter>("All");
+  const [collection, setCollection] = useState<CollectionFilter>("All");
   const visibleTemplates = CARD_TEMPLATES.filter(
-    (template) => filter === "All" || template.category === filter as TemplateCategory,
+    (template) =>
+      (filter === "All" || template.category === (filter as TemplateCategory)) &&
+      (collection === "All" || template.collection === collection),
   );
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-3 rounded-xl border border-primary/15 bg-primary/[.045] px-3 py-2.5">
-        <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-foreground">
-          <Bot className="size-3.5 shrink-0 text-primary" />
-          <span className="truncate">Made by ChatGPT</span>
-        </span>
-        <span className="shrink-0 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-          {CARD_TEMPLATES.length} designs
-        </span>
+      <div className="flex gap-1.5 overflow-x-auto pb-1" aria-label="Filter by collection">
+        {COLLECTION_FILTERS.map((item) => {
+          const count = item === "All" ? CARD_TEMPLATES.length : CARD_TEMPLATES.filter((t) => t.collection === item).length;
+          return (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={collection === item}
+              onClick={() => setCollection(item)}
+              className={cn(
+                "flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 text-[11px] font-medium transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                collection === item
+                  ? "border-primary/50 bg-primary/12 text-primary"
+                  : "border-white/8 bg-white/[.025] text-muted-foreground hover:border-white/18 hover:text-foreground",
+              )}
+            >
+              {item === "All" ? "All collections" : item}
+              <span className="font-mono text-[9px] opacity-70">{count}</span>
+            </button>
+          );
+        })}
       </div>
       <div className="flex gap-1.5 overflow-x-auto pb-1" aria-label="Filter card templates">
         {FILTERS.map((item) => (
@@ -85,6 +104,12 @@ export function TemplateSelector({ value, onChange }: { value: TemplateId; onCha
           );
         })}
       </div>
+
+      {visibleTemplates.length === 0 ? (
+        <p className="rounded-xl border border-white/8 bg-white/[.02] px-3 py-4 text-center text-xs text-muted-foreground">
+          No templates match that combination. Clear a filter to see more.
+        </p>
+      ) : null}
     </div>
   );
 }

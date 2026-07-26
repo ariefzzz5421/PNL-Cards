@@ -47,6 +47,14 @@ export const TEMPLATE_IDS = [
   "pixel-pnl",
   "sunset-position",
   "zero-noise",
+  "claude-blueprint",
+  "claude-pass",
+  "claude-orderbook",
+  "claude-seal",
+  "claude-aurora",
+  "claude-telemetry",
+  "claude-riso",
+  "claude-contour",
 ] as const;
 
 export type Chain = (typeof CHAINS)[number];

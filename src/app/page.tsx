@@ -12,8 +12,8 @@ const SUPPORTED = ["EVM", "Solana", "ERC-20", "ERC-721", "B20", "SPL", "Token-20
 
 const FEATURES = [
   { icon: WalletCards, title: "Any crypto story", body: "Start with an EVM or Solana address, upload a screenshot, or stay fully manual." },
-  { icon: Layers3, title: "Twenty distinct templates", body: "Institutional, chain-native, NFT, meme, and experimental layouts—each with its own composition." },
-  { icon: ImageDown, title: "Pixel-perfect export", body: "Download or copy an image at 2× density with the exact same result as your preview." },
+  { icon: Layers3, title: "Twenty-eight distinct templates", body: "Institutional, chain-native, NFT, meme, and experimental layouts—each with its own composition." },
+  { icon: ImageDown, title: "Export on your terms", body: "PNG, JPG, WebP, or vector SVG at up to 4× density—identical to the preview, every time." },
 ];
 
 export default function HomePage() {
@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="site-grid pointer-events-none absolute inset-0" />
           <div className="mx-auto grid w-full max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
             <div className="relative z-10">
-              <Badge variant="outline" className="mb-6 h-7 border-primary/25 bg-primary/7 px-3 text-primary"><Sparkles /> 20 share-ready templates</Badge>
+              <Badge variant="outline" className="mb-6 h-7 border-primary/25 bg-primary/7 px-3 text-primary"><Sparkles /> 28 share-ready templates · 8 new</Badge>
               <h1 className="text-balance text-5xl font-bold leading-[.98] tracking-[-.065em] sm:text-6xl lg:text-7xl">Turn crypto results into <span className="text-primary">cards people stop for.</span></h1>
               <p className="mt-7 max-w-xl text-balance text-base leading-7 text-muted-foreground sm:text-lg">Create clean, viral, and customizable PNL cards for ERC-20, ERC-721, B20, SPL, and Token-2022 assets.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
