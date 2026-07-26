@@ -17,7 +17,7 @@ Open `http://127.0.0.1:3000`.
 
 - `/` — landing page and template showcase
 - `/builder` — card builder, live preview, PNG download, and clipboard export
-- `/templates` — full 20-template gallery with category filters
+- `/templates` — full 20-template **Made by ChatGPT** collection with style filters
 - `/dashboard` — read-only EVM and Solana portfolio lookup
 - `/api/portfolio` — server-only provider route
 

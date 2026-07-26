@@ -1,6 +1,7 @@
 import type { CardData, TemplateId } from "@/lib/types";
 
 export type TemplateCategory = "Profit" | "Loss" | "Chain" | "NFT" | "Wild" | "Minimal";
+export type TemplateCollection = "Made by ChatGPT";
 export type TemplateLayout =
   | "terminal"
   | "slash"
@@ -32,12 +33,13 @@ export interface CardTemplate {
   soft: string;
   lossAccent: string;
   lossSoft: string;
+  collection: TemplateCollection;
   category: TemplateCategory;
   layout: TemplateLayout;
   sample: Partial<CardData>;
 }
 
-export const CARD_TEMPLATES: CardTemplate[] = [
+const TEMPLATE_DEFINITIONS: Omit<CardTemplate, "collection">[] = [
   {
     id: "cyber-profit",
     name: "Cyber Profit",
@@ -299,6 +301,11 @@ export const CARD_TEMPLATES: CardTemplate[] = [
     sample: { assetName: "Maker", symbol: "MKR", entryValue: "7200", exitValue: "10440", fees: "66", chain: "Ethereum", tokenStandard: "ERC-20", note: "Nothing extra. Just the result." },
   },
 ];
+
+export const CARD_TEMPLATES: CardTemplate[] = TEMPLATE_DEFINITIONS.map((template) => ({
+  ...template,
+  collection: "Made by ChatGPT",
+}));
 
 export function getTemplate(id: TemplateId) {
   return CARD_TEMPLATES.find((template) => template.id === id) ?? CARD_TEMPLATES[0];

@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Bot, Check } from "lucide-react";
 import { CARD_TEMPLATES, type TemplateCategory } from "@/lib/templates";
 import type { TemplateId } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,15 @@ export function TemplateSelector({ value, onChange }: { value: TemplateId; onCha
 
   return (
     <div className="space-y-3">
+      <div className="flex items-center justify-between gap-3 rounded-xl border border-primary/15 bg-primary/[.045] px-3 py-2.5">
+        <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-foreground">
+          <Bot className="size-3.5 shrink-0 text-primary" />
+          <span className="truncate">Made by ChatGPT</span>
+        </span>
+        <span className="shrink-0 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+          {CARD_TEMPLATES.length} designs
+        </span>
+      </div>
       <div className="flex gap-1.5 overflow-x-auto pb-1" aria-label="Filter card templates">
         {FILTERS.map((item) => (
           <button
