@@ -1,0 +1,44 @@
+/* Hallmark · tokens: Midnight Workbench · anchor hue: signal green */
+:root {
+  --color-paper: oklch(10.5% 0.014 274);
+  --color-paper-2: oklch(15.5% 0.018 274);
+  --color-paper-3: oklch(19% 0.02 274);
+  --color-ink: oklch(98.5% 0.004 140);
+  --color-muted: oklch(70.8% 0.01 274);
+  --color-rule: oklch(100% 0.005 274 / 10%);
+  --color-accent: oklch(86% 0.2 139);
+  --color-accent-ink: oklch(12% 0.02 145);
+  --color-focus: oklch(78% 0.2 145);
+  --font-display: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+  --text-xs: 0.64rem;
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.9531rem;
+  --text-2xl: 2.4414rem;
+  --text-3xl: 3.0518rem;
+  --text-4xl: 3.8147rem;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --rule-hair: 1px;
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+}

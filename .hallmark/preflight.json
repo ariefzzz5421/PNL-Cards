@@ -1,0 +1,8 @@
+{
+  "date": "2026-07-26",
+  "fontStack": "Geist + Geist Mono via next/font",
+  "palette": "Tailwind v4 and shadcn OKLCH variables",
+  "motion": "Framer Motion",
+  "spacing": "Tailwind 4pt-derived scale",
+  "framework": "Next.js 16 App Router"
+}
